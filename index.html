@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B3D2E">
+  <meta name="description" content="رجال الفجر - تطبيق بسيط لتسجيل حضور طلاب المسجد في صلاة الفجر">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="رجال الفجر">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>رجال الفجر | حضور صلاة الفجر</title>
+</head>
+<body>
+  <div class="welcome" id="welcome" aria-label="مرحبًا بكم في رجال الفجر">
+    <div class="welcome-content">
+      <img src="assets/images/logo.png" alt="شعار رجال الفجر" class="welcome-logo">
+      <p class="eyebrow">بسم الله نبدأ يومنا</p>
+      <h1 class="sr-only">رجال الفجر</h1>
+      <p class="welcome-verse">من المساجد تبدأ نهضة الأمة</p>
+      <span class="welcome-rule"></span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="brand-mark">
+          <img src="assets/images/logo.png" alt="شعار رجال الفجر">
+        </div>
+        <div class="hero-brand-copy">
+          <h1 class="hero-title">رجال الفجر</h1>
+          <p class="hero-tagline">معاً ننهض وبالفجر نلتقي</p>
+        </div>
+        <button class="header-search-toggle" id="searchToggle" type="button" aria-label="فتح البحث" aria-expanded="false" aria-controls="headerSearchPanel" title="البحث">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+      </div>
+      <div class="search-wrap hero-search" id="headerSearchPanel" hidden>
+        <input id="headerSearch" type="search" placeholder="ابحث عن اسم..." aria-label="البحث عن اسم">
+        <button class="clear-search" type="button" aria-label="مسح البحث" hidden>×</button>
+      </div>
+      <div class="hero-actions">
+        <button class="install-button" id="installButton" type="button" hidden>تثبيت التطبيق</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="view active" id="view-attendance" aria-labelledby="attendanceTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">صلاة الفجر</p>
+            <h2 id="attendanceTitle">الحضور</h2>
+          </div>
+          <div class="date-shortcuts" role="group" aria-label="اختيار التاريخ">
+            <button class="date-shortcut" id="gregorianDateButton" type="button" aria-haspopup="dialog" aria-controls="datePickerDialog">
+              <span>ميلادي</span>
+              <strong class="date-shortcut-value" id="gregorianDateValue" dir="ltr"></strong>
+            </button>
+            <button class="date-shortcut" id="hijriDateButton" type="button" aria-haspopup="dialog" aria-controls="datePickerDialog">
+              <span>هجري</span>
+              <strong class="date-shortcut-value" id="hijriDateValue" dir="ltr"></strong>
+            </button>
+            <div class="date-shortcut date-weekday" aria-label="يوم التاريخ المحدد">
+              <span>اليوم</span>
+              <strong class="date-shortcut-value" id="selectedWeekday"></strong>
+            </div>
+          </div>
+        </div>
+        <div class="attendance-summary card">
+          <div><span class="summary-number" id="presentCount">٠</span><span class="summary-separator">/</span><span id="totalCount">٠</span><span class="summary-label">حاضر</span></div>
+          <div class="attendance-actions">
+            <button id="toggleAll" type="button" class="secondary-button" aria-pressed="false">تحديد الكل</button>
+            <button id="toggleAddStudent" type="button" class="secondary-button" aria-expanded="false" aria-controls="addStudentForm">إضافة طالب</button>
+          </div>
+          <form class="add-form inline-add-form" id="addStudentForm" hidden>
+            <label class="sr-only" for="studentName">اسم الطالب الجديد</label>
+            <input id="studentName" type="text" maxlength="60" placeholder="اكتب اسم الطالب..." autocomplete="off">
+            <button class="primary-button" type="submit">إضافة</button>
+          </form>
+        </div>
+        <div id="attendanceList" class="group-list"></div>
+        <div class="save-bar" id="attendanceSaveBar">
+          <button class="primary-button save-button" id="saveAttendance" type="button">حفظ الحضور</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-records" aria-labelledby="recordsTitle" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">أيام مباركة</p>
+            <h2 id="recordsTitle">السجل</h2>
+          </div>
+        </div>
+        <div id="recordsList" class="records-list"></div>
+      </section>
+
+      <section class="view" id="view-statistics" aria-labelledby="statisticsTitle" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">متابعة الطلاب</p>
+            <h2 id="statisticsTitle">الإحصائيات</h2>
+          </div>
+        </div>
+        <div id="statistics" class="statistics-grid"></div>
+        <div id="studentStats"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" type="button" data-view="attendance" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17l-8.5 7-3.5-3"/></svg>
+        <span>الحضور</span>
+      </button>
+      <button class="nav-item" type="button" data-view="records">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/><path d="M8 2v4m8-4v4"/></svg>
+        <span>السجل</span>
+      </button>
+      <button class="nav-item" type="button" data-view="statistics">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-7"/></svg>
+        <span>الإحصائيات</span>
+      </button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="iosDialog" class="ios-dialog">
+    <div class="dialog-icon">⌂</div>
+    <h2>أضف رجال الفجر إلى الشاشة الرئيسية</h2>
+    <p>من Safari اضغط زر المشاركة <span aria-label="مشاركة">↑</span>، ثم اختر «إضافة إلى الشاشة الرئيسية» لتستخدم التطبيق بسهولة ودون اتصال.</p>
+    <button class="primary-button" id="closeIosDialog" type="button">حسنًا</button>
+  </dialog>
+  <dialog id="datePickerDialog" class="date-picker-dialog" aria-labelledby="datePickerTitle">
+    <header class="date-picker-header">
+      <div>
+        <p class="date-picker-eyebrow">اختيار التاريخ</p>
+        <h2 id="datePickerTitle">حدد اليوم المطلوب</h2>
+      </div>
+      <button class="date-picker-close" id="closeDatePicker" type="button" aria-label="إغلاق التقويم">×</button>
+    </header>
+    <div class="date-picker-tabs" role="tablist" aria-label="نوع التقويم">
+      <button type="button" data-calendar-mode="gregorian" role="tab" aria-selected="true">ميلادي</button>
+      <button type="button" data-calendar-mode="hijri" role="tab" aria-selected="false">هجري</button>
+    </div>
+    <div class="calendar-controls">
+      <button class="calendar-step" id="calendarPrevious" type="button" aria-label="الشهر السابق">‹</button>
+      <strong id="calendarTitle"></strong>
+      <button class="calendar-step" id="calendarNext" type="button" aria-label="الشهر التالي">›</button>
+    </div>
+    <div class="calendar-weekdays" id="calendarWeekdays" aria-hidden="true"></div>
+    <div class="calendar-grid" id="calendarGrid" role="grid"></div>
+    <div class="calendar-preview" aria-live="polite">
+      <span>ميلادي <strong id="pickerGregorianPreview"></strong></span>
+      <span>هجري <strong id="pickerHijriPreview"></strong></span>
+    </div>
+    <div class="dialog-actions">
+      <button class="secondary-button" id="cancelDatePicker" type="button">إلغاء</button>
+      <button class="primary-button" id="applyDatePicker" type="button">اعتماد التاريخ</button>
+    </div>
+  </dialog>
+  <dialog id="confirmDeleteDialog" class="confirm-dialog" aria-labelledby="confirmDeleteTitle" aria-describedby="confirmDeleteMessage">
+    <div class="dialog-icon" aria-hidden="true">!</div>
+    <h2 id="confirmDeleteTitle">تأكيد الحذف</h2>
+    <p id="confirmDeleteMessage"></p>
+    <div class="dialog-actions">
+      <button class="secondary-button" id="cancelDelete" type="button">إلغاء</button>
+      <button class="primary-button" id="confirmDelete" type="button">تأكيد الحذف</button>
+    </div>
+  </dialog>
+  <dialog id="studentStatsDialog" class="confirm-dialog" aria-labelledby="studentStatsTitle" aria-describedby="studentStatsCount studentStatsPeriod">
+    <div class="dialog-icon" aria-hidden="true">٪</div>
+    <h2 id="studentStatsTitle"></h2>
+    <strong class="student-stat-percent" id="studentStatsPercent">٠٪</strong>
+    <p id="studentStatsCount"></p>
+    <div class="student-stat-meter" aria-hidden="true"><span id="studentStatsProgress"></span></div>
+    <p id="studentStatsPeriod"></p>
+    <div class="dialog-actions">
+      <button class="primary-button" id="closeStudentStatsDialog" type="button">إغلاق</button>
+    </div>
+  </dialog>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

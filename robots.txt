@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tight-dust-19d4.shadowcoder1234.workers.dev/sitemap.xml
